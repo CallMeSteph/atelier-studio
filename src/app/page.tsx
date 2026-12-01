@@ -1,24 +1,28 @@
-import { ArrowUpRight } from "lucide-react";
+import type { Metadata } from "next";
 
-import { siteConfig } from "@/config/site";
+import { ContactCta } from "@/components/home/contact-cta";
+import { FeaturedProjects } from "@/components/home/featured-projects";
+import { Hero } from "@/components/home/hero";
+import { Introduction } from "@/components/home/introduction";
+import { MaterialStudies } from "@/components/home/material-studies";
+import { Philosophy } from "@/components/home/philosophy";
+import { ServicesOverview } from "@/components/home/services-overview";
+import { PageTransition } from "@/components/layout/page-transition";
 
-/**
- * Temporary placeholder confirming the foundation (fonts, tokens, icons)
- * renders correctly. Replaced during the full implementation.
- */
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
 export default function HomePage() {
   return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-6 px-6 text-center">
-      <p className="text-xs tracking-[0.4em] text-muted uppercase">
-        Architecture &amp; Interiors
-      </p>
-      <h1 className="font-serif text-6xl font-light tracking-[0.2em] sm:text-8xl">
-        {siteConfig.name}
-      </h1>
-      <p className="inline-flex items-center gap-2 text-sm text-muted">
-        Studio website in progress
-        <ArrowUpRight aria-hidden className="size-4" strokeWidth={1.5} />
-      </p>
-    </main>
+    <PageTransition>
+      <Hero />
+      <Introduction />
+      <FeaturedProjects />
+      <Philosophy />
+      <MaterialStudies />
+      <ServicesOverview />
+      <ContactCta />
+    </PageTransition>
   );
 }
