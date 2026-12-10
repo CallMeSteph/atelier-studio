@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { ViewTransition } from "react";
+import { ArrowUpRight } from "lucide-react";
 
-import { EditorialImage } from "@/components/ui/editorial-image";
+import { EditorialImage, type ImageFrame } from "@/components/ui/editorial-image";
 import { cn } from "@/lib/utils";
 import type { Project } from "@/types/content";
 
@@ -14,6 +15,11 @@ type ProjectCardProps = {
   className?: string;
   priority?: boolean;
   headingLevel?: "h2" | "h3";
+  /** Show the one-line summary under the title. */
+  showSummary?: boolean;
+  frame?: ImageFrame;
+  backdrop?: "left" | "right";
+  backdropTone?: "sand" | "canvas" | "surface";
 };
 
 export function ProjectCard({
@@ -25,6 +31,10 @@ export function ProjectCard({
   className,
   priority,
   headingLevel: Heading = "h3",
+  showSummary,
+  frame,
+  backdrop,
+  backdropTone,
 }: ProjectCardProps) {
   return (
     <article className={cn("group relative", className)}>
@@ -40,29 +50,36 @@ export function ProjectCard({
             aspectClassName={aspectClassName}
             sizes={sizes}
             priority={priority}
+            frame={frame}
+            backdrop={backdrop}
+            backdropTone={backdropTone}
             zoomOnHover
           />
         </ViewTransition>
 
-        <div className="mt-5 flex items-start justify-between gap-6 border-t border-line pt-4">
-          <div>
-            <Heading className="font-serif text-2xl leading-tight font-normal transition-colors duration-500 group-hover:text-bronze-deep sm:text-[1.75rem]">
-              {project.title}
-            </Heading>
-            <p className="mt-1.5 text-sm text-muted">
-              {project.category}
-              <span aria-hidden className="mx-2 text-line">
-                /
-              </span>
-              {project.location}
-            </p>
-          </div>
-          <p className="eyebrow shrink-0 pt-2 text-muted">
+        <div className="mt-5 grid grid-cols-[1fr_auto] gap-x-6 border-t border-line pt-4">
+          <p className="eyebrow figures col-span-2 flex items-center gap-3 text-muted">
             {typeof index === "number" && (
-              <span className="mr-3 text-bronze">{String(index + 1).padStart(2, "0")}</span>
+              <span className="text-bronze">{String(index + 1).padStart(2, "0")}</span>
             )}
-            {project.year}
+            <span>{project.category}</span>
+            <span aria-hidden className="h-px w-6 bg-line" />
+            <span>{project.year}</span>
           </p>
+          <Heading className="mt-3 font-serif text-[1.75rem] leading-[1.1] font-normal transition-colors duration-500 group-hover:text-bronze-deep sm:text-[2rem]">
+            {project.title}
+          </Heading>
+          <ArrowUpRight
+            aria-hidden
+            strokeWidth={1}
+            className="mt-4 size-5 text-muted transition-[color,translate] duration-500 ease-atelier group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink"
+          />
+          <p className="col-span-2 mt-1.5 text-sm text-muted">{project.location}</p>
+          {showSummary && (
+            <p className="col-span-2 mt-4 max-w-md text-sm leading-relaxed text-ink-soft">
+              {project.summary}
+            </p>
+          )}
         </div>
       </Link>
     </article>

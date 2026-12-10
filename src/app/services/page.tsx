@@ -78,9 +78,11 @@ export default function ServicesPage() {
                 >
                   <EditorialImage
                     image={service.image}
-                    aspect="4/3"
+                    aspectClassName={index % 3 === 1 ? "aspect-[4/3] lg:aspect-[4/5]" : "aspect-[4/3]"}
                     sizes="(min-width: 1024px) 48vw, 100vw"
                     priority={index === 0}
+                    frame={index % 3 === 1 ? "mat" : "hairline"}
+                    backdrop={index % 3 === 1 ? undefined : reversed ? "right" : "left"}
                   />
                 </Reveal>
 
@@ -124,7 +126,10 @@ export default function ServicesPage() {
                       variant="solid"
                       icon="up-right"
                     >
-                      Discuss {service.title.toLowerCase().startsWith("renovation") ? "a renovation" : "this service"}
+                      <span>
+                        Discuss {service.title.toLowerCase().startsWith("renovation") ? "a renovation" : "this service"}
+                        <span className="sr-only">: {service.title}</span>
+                      </span>
                     </ArrowLink>
                     {service.relatedCategory && (
                       <ArrowLink

@@ -8,16 +8,29 @@ import type { Project } from "@/types/content";
  * wide landscape and narrower portrait frames, with offsets on large screens,
  * so the portfolio reads like a magazine spread rather than a card list.
  */
-const rhythm = [
-  { span: "lg:col-span-7", aspect: "4/3", offset: "" },
-  { span: "lg:col-span-4 lg:col-start-9", aspect: "4/5", offset: "lg:mt-40" },
-  { span: "lg:col-span-5 lg:col-start-2", aspect: "4/5", offset: "" },
-  { span: "lg:col-span-6 lg:col-start-7", aspect: "5/4", offset: "lg:mt-28" },
-] as const;
+type RhythmItem = {
+  span: string;
+  aspect: string;
+  offset: string;
+  frame?: "hairline" | "mat" | "lift";
+  backdrop?: "left" | "right";
+};
+
+const rhythm: RhythmItem[] = [
+  { span: "lg:col-span-7", aspect: "4/3", offset: "", backdrop: "left" },
+  { span: "lg:col-span-4 lg:col-start-9", aspect: "4/5", offset: "lg:mt-40", frame: "mat" },
+  { span: "lg:col-span-5 lg:col-start-2", aspect: "4/5", offset: "", frame: "lift" },
+  {
+    span: "lg:col-span-6 lg:col-start-7",
+    aspect: "5/4",
+    offset: "lg:mt-28",
+    backdrop: "right",
+  },
+];
 
 export function ProjectGrid({ projects }: { projects: Project[] }) {
   return (
-    <ul className="grid gap-x-8 gap-y-16 md:grid-cols-2 lg:grid-cols-12 lg:gap-y-24">
+    <ul className="grid gap-x-8 gap-y-20 md:grid-cols-2 md:gap-y-24 lg:grid-cols-12 lg:gap-y-32">
       {projects.map((project, index) => {
         const item = rhythm[index % rhythm.length];
         return (
@@ -27,7 +40,11 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
               <ProjectCard
                 project={project}
                 index={index}
+                headingLevel="h2"
                 aspect={item.aspect}
+                frame={item.frame}
+                backdrop={item.backdrop}
+                showSummary
                 priority
                 sizes="(min-width: 1024px) 50vw, (min-width: 768px) 50vw, 100vw"
               />
@@ -36,7 +53,11 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
                 <ProjectCard
                   project={project}
                   index={index}
+                headingLevel="h2"
                   aspect={item.aspect}
+                  frame={item.frame}
+                  backdrop={item.backdrop}
+                  showSummary
                   sizes="(min-width: 1024px) 50vw, (min-width: 768px) 50vw, 100vw"
                 />
               </Reveal>

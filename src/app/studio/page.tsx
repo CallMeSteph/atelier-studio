@@ -125,7 +125,7 @@ export default function StudioPage() {
           <div className="lg:col-span-6">
             <Reveal>
               <p className="eyebrow text-canvas/60">
-                <span className="text-bronze">02</span> — Philosophy
+                <span className="text-bronze-light">02</span> — Philosophy
               </p>
               <h2
                 id="philosophy-title"
@@ -143,7 +143,7 @@ export default function StudioPage() {
                   delay={index * 80}
                   className="grid grid-cols-[3rem_1fr] gap-4 border-t border-canvas/20 pt-6"
                 >
-                  <span className="eyebrow pt-2 text-bronze">0{index + 1}</span>
+                  <span className="eyebrow pt-2 text-bronze-light">0{index + 1}</span>
                   <div>
                     <h3 className="font-serif text-3xl font-light">{principle.title}</h3>
                     <p className="mt-3 max-w-md text-sm leading-relaxed text-canvas/65">

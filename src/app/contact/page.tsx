@@ -8,7 +8,7 @@ import { PageTransition } from "@/components/layout/page-transition";
 import { Container } from "@/components/ui/container";
 import { EditorialImage } from "@/components/ui/editorial-image";
 import { PageIntro } from "@/components/ui/page-intro";
-import { demoContact } from "@/config/site";
+import { demoContact, siteConfig } from "@/config/site";
 import { images } from "@/content/images";
 
 export const metadata: Metadata = {
@@ -49,9 +49,10 @@ export default function ContactPage() {
       />
 
       <Container className="grid gap-16 pb-24 lg:grid-cols-12 lg:gap-8 lg:pb-40">
-        <aside aria-labelledby="details-title" className="lg:col-span-4">
+        <aside aria-labelledby="details-title" className="order-2 lg:order-none lg:col-span-4">
           <div className="lg:sticky lg:top-32">
-            <div className="flex items-center justify-between gap-4 border-b border-line pb-4">
+            <div className="border border-dashed border-ink/25 p-6 sm:p-8">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-4">
               <h2 id="details-title" className="eyebrow text-ink">
                 Studio details
               </h2>
@@ -63,7 +64,7 @@ export default function ContactPage() {
               {details.map(({ icon: Icon, label, value }) => (
                 <div
                   key={label}
-                  className="grid grid-cols-[1.5rem_5rem_1fr] items-baseline gap-3 border-b border-line py-4 text-sm"
+                  className="grid grid-cols-[1.25rem_4rem_minmax(0,1fr)] items-baseline gap-3 border-b border-line py-4 text-sm last:border-b-0 sm:grid-cols-[1.5rem_5rem_minmax(0,1fr)]"
                 >
                   <Icon aria-hidden strokeWidth={1.25} className="size-4 translate-y-0.5 text-bronze" />
                   <dt className="text-muted">{label}</dt>
@@ -75,16 +76,36 @@ export default function ContactPage() {
               These details are fictional and for demonstration only — they use reserved example
               values and do not reach a real studio.
             </p>
+            </div>
+            <div className="mt-8 border-l border-bronze pl-4 text-xs leading-relaxed text-muted">
+              <p className="eyebrow text-ink">About this website</p>
+              <p className="mt-2">
+                A portfolio project by{" "}
+                {siteConfig.author.url ? (
+                  <a
+                    href={siteConfig.author.url}
+                    rel="author"
+                    className="text-ink underline underline-offset-4 hover:text-bronze-deep"
+                  >
+                    {siteConfig.author.name}
+                  </a>
+                ) : (
+                  <span className="text-ink">{siteConfig.author.name}</span>
+                )}{" "}
+                — {siteConfig.author.role.toLowerCase()}. The studio above is invented.
+              </p>
+            </div>
             <EditorialImage
               image={images.studio.brick}
               aspect="4/3"
               sizes="(min-width: 1024px) 30vw, 100vw"
               className="mt-12 hidden lg:block"
+              backdrop="left"
             />
           </div>
         </aside>
 
-        <section aria-labelledby="form-title" className="lg:col-span-7 lg:col-start-6">
+        <section aria-labelledby="form-title" className="order-1 lg:order-none lg:col-span-7 lg:col-start-6">
           <h2 id="form-title" className="font-serif text-4xl font-light">
             Project enquiry
           </h2>

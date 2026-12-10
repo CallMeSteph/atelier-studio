@@ -29,9 +29,9 @@ export function Hero() {
       />
 
       <div className="mx-auto w-full max-w-[1600px] px-5 pt-36 pb-10 sm:px-8 lg:px-12 lg:pb-14">
-        <ul className="eyebrow flex animate-fade-up flex-wrap gap-x-3 gap-y-1 text-canvas/80">
+        <ul className="eyebrow flex animate-fade-up flex-wrap gap-x-2.5 gap-y-1 tracking-[0.2em] text-canvas/80 sm:gap-x-3 sm:tracking-[0.28em]">
           {["Architecture", "Interiors", "Renovation"].map((item, index) => (
-            <li key={item} className="flex items-center gap-3">
+            <li key={item} className="flex items-center gap-2.5 sm:gap-3">
               {index > 0 && <span aria-hidden>·</span>}
               {item}
             </li>

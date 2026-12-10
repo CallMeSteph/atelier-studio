@@ -30,6 +30,9 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,
+  authors: [{ name: siteConfig.author.name, url: siteConfig.author.url }],
+  creator: siteConfig.author.name,
+  formatDetection: { email: false, address: false, telephone: false },
   keywords: [
     "architecture studio",
     "interior design",
@@ -67,10 +70,26 @@ export const viewport: Viewport = {
   colorScheme: "light",
 };
 
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: siteConfig.name,
+  url: siteConfig.url,
+  description: siteConfig.description,
+  inLanguage: "en",
+  creator: { "@type": "Person", name: siteConfig.author.name, url: siteConfig.author.url },
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${sans.variable} ${serif.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(websiteJsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
         <a
           href="#main"
           className="fixed top-3 left-3 z-[60] -translate-y-24 bg-ink px-4 py-3 text-sm text-canvas transition-transform focus:translate-y-0"
