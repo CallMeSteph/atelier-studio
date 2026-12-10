@@ -13,7 +13,7 @@ export function ServicesOverview() {
       <Container>
         <div className="grid gap-10 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
-            <div className="[&_.text-muted]:text-canvas/60">
+            <div className="[&_.text-bronze]:text-bronze-light [&_.text-muted]:text-canvas/60">
               <SectionHeading
                 id="services-title"
                 index="04"
@@ -37,7 +37,7 @@ export function ServicesOverview() {
                 href={`/services#${service.slug}`}
                 className="group grid grid-cols-[auto_1fr_auto] items-baseline gap-x-6 gap-y-2 py-8 transition-colors duration-500 hover:text-sand md:grid-cols-12 md:gap-x-8 lg:py-10"
               >
-                <span className="eyebrow text-bronze md:col-span-1">{service.index}</span>
+                <span className="eyebrow figures text-bronze-light md:col-span-1">{service.index}</span>
                 <span className="font-serif text-3xl font-light transition-transform duration-700 ease-atelier group-hover:translate-x-2 md:col-span-5 lg:text-5xl">
                   {service.title}
                 </span>

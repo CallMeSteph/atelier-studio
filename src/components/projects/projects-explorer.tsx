@@ -46,7 +46,7 @@ export function ProjectsView({ projects, active, onSelect, pending }: ProjectsVi
           <div
             role="group"
             aria-label="Filter projects by category"
-            className="-mx-1 flex [scrollbar-width:none] gap-1 overflow-x-auto py-3 [&::-webkit-scrollbar]:hidden"
+            className="-mx-1 flex [scrollbar-width:none] gap-1 overflow-x-auto py-3 pr-8 [mask-image:linear-gradient(to_right,#000_82%,transparent)] md:pr-0 md:[mask-image:none] [&::-webkit-scrollbar]:hidden"
           >
             {filters.map((filter) => {
               const count = filterProjects(projects, filter.value).length;

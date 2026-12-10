@@ -27,11 +27,20 @@ export function ContactCta({
             Tell us about your site, your brief or simply an idea. Every project begins with a
             conversation.
           </p>
-          <div className="mt-12 flex flex-wrap gap-4">
-            <ArrowLink href="/contact" variant="solid" icon="up-right">
+          <div className="mt-12 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
+            <ArrowLink
+              href="/contact"
+              variant="solid"
+              icon="up-right"
+              className="justify-between sm:justify-start"
+            >
               Start a conversation
             </ArrowLink>
-            <ArrowLink href="/services" variant="outline">
+            <ArrowLink
+              href="/services"
+              variant="outline"
+              className="justify-between sm:justify-start"
+            >
               Explore services
             </ArrowLink>
           </div>
@@ -39,8 +48,10 @@ export function ContactCta({
         <Reveal delay={150} className="lg:col-span-4 lg:col-start-9">
           <EditorialImage
             image={images.studio.nightFacade}
-            aspect="4/5"
+            aspectClassName="aspect-[16/10] sm:aspect-[4/3] lg:aspect-[4/5]"
             sizes="(min-width: 1024px) 30vw, 100vw"
+            frame="mat"
+            backdrop="right"
           />
         </Reveal>
       </Container>

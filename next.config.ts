@@ -10,6 +10,11 @@ const nextConfig: NextConfig = {
    * respond with a real 404 status instead of a streamed App Shell.
    */
   partialPrefetching: false,
+  images: {
+    // AVIF first (smaller for photography), WebP fallback.
+    formats: ["image/avif", "image/webp"],
+    qualities: [75, 82],
+  },
   turbopack: {
     rules: {
       "*.css": {

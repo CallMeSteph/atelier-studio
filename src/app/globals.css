@@ -13,8 +13,11 @@
   --color-ink-soft: #2e2c28;
   --color-muted: #6b655b;
   --color-line: #d8d0c2;
-  --color-bronze: #8b6c4a;
-  --color-bronze-deep: #6c5236;
+  /* Bronze is tuned for AA contrast on canvas and surface at small sizes. */
+  --color-bronze: #7a5c3c;
+  --color-bronze-deep: #5c4530;
+  /* Lighter bronze for indices and accents on ink (dark) sections. */
+  --color-bronze-light: #c29d72;
   --color-clay: #a0684a;
   --color-error: #9b3b2a;
 
@@ -78,6 +81,18 @@
 @utility text-display-sm {
   font-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.75rem);
   line-height: 1.08;
+}
+
+/* Soft, layered shadow for photographs lifted off the page. */
+@utility shadow-plate {
+  box-shadow:
+    0 1px 2px rgb(28 27 25 / 0.06),
+    0 24px 48px -28px rgb(28 27 25 / 0.45);
+}
+
+/* Tabular figures for indices, years and counters. */
+@utility figures {
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 @layer base {

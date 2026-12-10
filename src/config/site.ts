@@ -19,6 +19,16 @@ export const siteConfig = {
     "ATELIER is a fictional architecture and interior design studio — a portfolio concept exploring considered spaces, material honesty and quiet, lasting design.",
   url: resolveSiteUrl(),
   locale: "en_US",
+  /**
+   * The person behind this portfolio concept. Kept separate from the
+   * fictional studio's demo details. Add a `url` (e.g. a portfolio site) to
+   * turn the credit into a link — none is set, so none is invented.
+   */
+  author: {
+    name: "CallMeSteph",
+    role: "Concept, art direction, design & development",
+    url: undefined as string | undefined,
+  },
   disclaimer:
     "ATELIER is a fictional studio created as a web development portfolio concept. All projects, people, locations and contact details are invented for demonstration.",
 } as const;

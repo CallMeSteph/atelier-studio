@@ -14,13 +14,14 @@ export function Philosophy() {
           <Reveal>
             <EditorialImage
               image={images.studio.terracotta}
-              aspect="3/4"
+              aspectClassName="aspect-[4/5] sm:aspect-[3/4]"
               sizes="(min-width: 1024px) 38vw, 100vw"
+              backdrop="left"
             />
           </Reveal>
           <Reveal
             delay={200}
-            className="absolute -right-4 -bottom-16 hidden w-[42%] border-8 border-canvas sm:block lg:-right-16"
+            className="absolute -right-4 -bottom-16 hidden w-[42%] border-8 border-canvas shadow-plate sm:block lg:-right-16"
           >
             <EditorialImage
               image={images.studio.metal}

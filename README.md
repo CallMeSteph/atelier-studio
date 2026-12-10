@@ -44,7 +44,7 @@ npm run dev
 | ------------------ | --------------------------------------------------------------------------- |
 | `/`                | Hero, studio introduction, featured projects, philosophy, services, CTA     |
 | `/projects`        | Editorial portfolio grid with category filters (`?category=residential`)    |
-| `/projects/[slug]` | Project detail: hero, information, narrative, image sequence, related work  |
+| `/projects/[slug]` | Case study: summary, key facts, context, numbered plates, next/previous, related |
 | `/studio`          | Studio introduction, philosophy, approach and methodology                   |
 | `/services`        | Five services with scope, CTAs and links to related projects                |
 | `/contact`         | Demonstration enquiry form with client-side validation (`?service=` preset) |
@@ -63,7 +63,7 @@ src/
     projects/           Project card, editorial grid, filters, gallery
     contact/            Contact form and validation rules
     ui/                 Primitives: container, reveal, arrow link, images…
-  config/site.ts        Site identity, navigation, demo contact details
+  config/site.ts        Site identity, author credit, navigation, demo contact details
   content/              Typed content: projects, services, studio, images
   lib/                  Helpers (`cn`)
   types/content.ts      Content types (Project, Service, GalleryRow…)
@@ -100,9 +100,24 @@ related projects and sitemap pick it up automatically.
 
 Colours, fonts and fluid type sizes are Tailwind v4 theme tokens in
 `src/app/globals.css`: `canvas` (warm ivory), `surface`, `sand`, `ink`
-(charcoal), `muted`, `line`, `bronze`, `bronze-deep`, `clay`; `font-serif`
-(Cormorant Garamond) and `font-sans` (Geist); `text-display-*` and `eyebrow`
-utilities.
+(charcoal), `muted`, `line`, `bronze`, `bronze-deep`, `bronze-light` (accents
+on dark sections), `clay`; `font-serif` (Cormorant Garamond) and `font-sans`
+(Geist); `text-display-*`, `eyebrow`, `figures` (tabular numerals) and
+`shadow-plate` utilities. Bronze tones are tuned for WCAG AA contrast at small
+sizes on both light and dark backgrounds.
+
+## Image framing
+
+`EditorialImage` (`src/components/ui/editorial-image.tsx`) gives every
+photograph an editorial treatment instead of placing it bare on the page:
+
+- `frame`: `hairline` (default inner contour), `mat` (passe-partout, tone via
+  `matTone`), `lift` (soft layered shadow) or `none` (full-bleed).
+- `backdrop`: a tinted plane offset behind the image (`left` / `right`), for
+  asymmetric, collage-like compositions. Hidden below `md`.
+- `focus`: intentional crop via `object-position`.
+
+Project galleries number every image as a figure (the cover is Fig. 01).
 
 ## Environment variables
 

@@ -6,7 +6,7 @@ import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore }
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
 import { Logo } from "@/components/layout/logo";
-import { mainNav, demoContact } from "@/config/site";
+import { mainNav, demoContact, siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 
 function subscribeToScroll(callback: () => void) {
@@ -150,21 +150,35 @@ export function SiteHeader() {
           <ArrowUpRight aria-hidden strokeWidth={1.25} className="size-4" />
         </Link>
 
-        <button
-          ref={toggleRef}
-          type="button"
-          className="-mr-2 inline-flex items-center gap-2 p-2 text-[0.8125rem] tracking-[0.12em] uppercase lg:hidden"
-          aria-expanded={open}
-          aria-controls={menuId}
-          onClick={() => setOpen((value) => !value)}
-        >
-          <span>{open ? "Close" : "Menu"}</span>
-          {open ? (
-            <X aria-hidden strokeWidth={1.25} className="size-5" />
-          ) : (
-            <Menu aria-hidden strokeWidth={1.25} className="size-5" />
+        <div className="flex items-center gap-1 lg:hidden">
+          {/* Compact enquiry link: keeps the main CTA one tap away on phones. */}
+          {!open && pathname !== "/contact" && (
+            <Link
+              href="/contact"
+              className={cn(
+                "border px-3 py-2 text-[0.75rem] tracking-[0.12em] uppercase transition-colors duration-500",
+                overlay ? "border-canvas/60" : "border-ink/70",
+              )}
+            >
+              Enquire
+            </Link>
           )}
-        </button>
+          <button
+            ref={toggleRef}
+            type="button"
+            className="-mr-2 inline-flex min-h-11 items-center gap-2 p-2 text-[0.8125rem] tracking-[0.12em] uppercase"
+            aria-expanded={open}
+            aria-controls={menuId}
+            onClick={() => setOpen((value) => !value)}
+          >
+            <span>{open ? "Close" : "Menu"}</span>
+            {open ? (
+              <X aria-hidden strokeWidth={1.25} className="size-5" />
+            ) : (
+              <Menu aria-hidden strokeWidth={1.25} className="size-5" />
+            )}
+          </button>
+        </div>
       </div>
 
       {/* Mobile menu */}
@@ -184,10 +198,12 @@ export function SiteHeader() {
                     data-menu-link
                     onClick={close}
                     aria-current={active ? "page" : undefined}
-                    className="flex items-baseline justify-between py-5 animate-fade-up"
+                    className="flex items-baseline justify-between py-4 animate-fade-up sm:py-5"
                     style={{ animationDelay: `${index * 60}ms` }}
                   >
-                    <span className="font-serif text-5xl font-light">{item.label}</span>
+                    <span className="font-serif text-[2.75rem] leading-tight font-light sm:text-5xl">
+                      {item.label}
+                    </span>
                     <span className="eyebrow text-bronze">0{index + 1}</span>
                   </Link>
                 </li>
@@ -195,14 +211,27 @@ export function SiteHeader() {
             })}
           </ul>
 
-          <div className="mt-12 grid gap-6 text-sm text-muted">
-            <div>
-              <p className="eyebrow mb-2 text-ink">Contact (demo details)</p>
+          <div className="mt-10 grid gap-8 text-sm text-muted">
+            <Link
+              href="/contact"
+              onClick={close}
+              className="group inline-flex items-center justify-between gap-4 bg-ink px-6 py-5 text-sm tracking-wide text-canvas transition-colors duration-500 hover:bg-bronze-deep"
+            >
+              Start a project
+              <ArrowUpRight aria-hidden strokeWidth={1.25} className="size-5" />
+            </Link>
+            <div className="border-t border-line pt-6">
+              <p className="eyebrow mb-3 flex items-center gap-3 text-ink">
+                Studio details
+                <span className="border border-bronze/60 px-1.5 py-0.5 text-[0.625rem] text-bronze">
+                  Demo data
+                </span>
+              </p>
               <p>{demoContact.email}</p>
               <p>{demoContact.phone}</p>
             </div>
             <p className="text-xs leading-relaxed">
-              ATELIER is a fictional studio — a web development portfolio concept.
+              ATELIER is a fictional studio — a portfolio concept by {siteConfig.author.name}.
             </p>
           </div>
         </nav>
