@@ -21,7 +21,7 @@ const spreads = [
     text: "lg:col-span-4",
     aspect: "aspect-[4/3] lg:aspect-[16/11]",
     sizes: "(min-width: 1024px) 62vw, 100vw",
-    frame: "hairline",
+    frame: "lift",
     backdrop: "left",
     focus: undefined,
   },
@@ -40,7 +40,7 @@ const spreads = [
     aspect: "aspect-[4/3] lg:aspect-[3/2]",
     sizes: "(min-width: 1024px) 55vw, 100vw",
     frame: "lift",
-    backdrop: undefined,
+    backdrop: "left",
     focus: undefined,
   },
   {
@@ -48,8 +48,8 @@ const spreads = [
     text: "lg:col-span-4 lg:col-start-2",
     aspect: "aspect-[4/5] lg:aspect-[5/6]",
     sizes: "(min-width: 1024px) 46vw, 100vw",
-    frame: "hairline",
-    backdrop: "right",
+    frame: "mat",
+    backdrop: undefined,
     focus: "center 70%",
   },
 ] as const;
@@ -79,7 +79,6 @@ function Spread({ project, position }: { project: Project; position: number }) {
               frame={layout.frame}
               backdrop={layout.backdrop}
               backdropTone="canvas"
-              matTone="canvas"
               focus={layout.focus}
               zoomOnHover
             />

@@ -38,7 +38,7 @@ export function MaterialStudies() {
                 image={study.image}
                 aspectClassName={index === 2 ? "aspect-[16/10] md:aspect-[3/4]" : "aspect-[3/4]"}
                 sizes="(min-width: 768px) 33vw, 50vw"
-                frame={index === 1 ? "mat" : "hairline"}
+                frame={index === 1 ? "mat" : "outline"}
               />
               <figcaption className="mt-4 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
                 <span className="font-serif text-xl italic">{study.caption}</span>

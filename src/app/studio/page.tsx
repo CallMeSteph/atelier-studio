@@ -73,6 +73,7 @@ export default function StudioPage() {
           aspectClassName="aspect-[4/3] md:aspect-[21/9]"
           sizes="(min-width: 1600px) 1500px, 100vw"
           imageClassName="object-[center_80%]"
+          frame="lift"
           priority
         />
         <figcaption className="mt-4 flex justify-between gap-6 text-xs text-muted">
@@ -160,6 +161,7 @@ export default function StudioPage() {
               <EditorialImage
                 image={images.studio.glass}
                 aspect="4/3"
+                frame="mat"
                 sizes="(min-width: 1024px) 40vw, 100vw"
               />
             </Reveal>
@@ -167,6 +169,7 @@ export default function StudioPage() {
               <EditorialImage
                 image={images.studio.whiteFacade}
                 aspect="3/4"
+                frame="outline"
                 sizes="(min-width: 1024px) 20vw, 50vw"
               />
             </Reveal>
@@ -174,6 +177,7 @@ export default function StudioPage() {
               <EditorialImage
                 image={images.studio.spiral}
                 aspect="3/4"
+                frame="outline"
                 sizes="(min-width: 1024px) 20vw, 50vw"
               />
             </Reveal>
@@ -227,9 +231,11 @@ export default function StudioPage() {
             <EditorialImage
               image={images.studio.plans}
               aspect="3/2"
+              frame="lift"
+              backdrop="left"
               sizes="(min-width: 768px) 58vw, 100vw"
             />
-            <figcaption className="mt-4 text-xs text-muted">
+            <figcaption className="mt-10 text-xs text-muted md:mt-12 lg:mt-16">
               Listen — reading the site through maps, surveys and history.
             </figcaption>
           </Reveal>
@@ -237,6 +243,7 @@ export default function StudioPage() {
             <EditorialImage
               image={images.studio.site}
               aspect="4/5"
+              frame="mat"
               sizes="(min-width: 768px) 33vw, 100vw"
             />
             <figcaption className="mt-4 text-xs text-muted">

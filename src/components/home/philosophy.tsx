@@ -10,23 +10,25 @@ export function Philosophy() {
   return (
     <section aria-labelledby="philosophy-title" className="py-24 lg:py-40">
       <Container className="grid gap-16 lg:grid-cols-12 lg:gap-8">
-        <div className="relative lg:col-span-5">
+        <div className="relative pb-14 sm:pb-0 lg:col-span-5">
           <Reveal>
             <EditorialImage
               image={images.studio.terracotta}
               aspectClassName="aspect-[4/5] sm:aspect-[3/4]"
               sizes="(min-width: 1024px) 38vw, 100vw"
+              frame="lift"
               backdrop="left"
             />
           </Reveal>
           <Reveal
             delay={200}
-            className="absolute -right-4 -bottom-16 hidden w-[42%] border-8 border-canvas shadow-plate sm:block lg:-right-16"
+            className="absolute right-0 bottom-0 w-[44%] sm:-right-4 sm:-bottom-16 sm:w-[42%] lg:-right-16"
           >
             <EditorialImage
               image={images.studio.metal}
               aspect="1/1"
-              sizes="(min-width: 1024px) 16vw, 40vw"
+              sizes="(min-width: 1024px) 16vw, 44vw"
+              frame="mat"
             />
           </Reveal>
         </div>

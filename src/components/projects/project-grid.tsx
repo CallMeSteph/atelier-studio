@@ -12,18 +12,19 @@ type RhythmItem = {
   span: string;
   aspect: string;
   offset: string;
-  frame?: "hairline" | "mat" | "lift";
+  frame: "mat" | "lift" | "outline";
   backdrop?: "left" | "right";
 };
 
 const rhythm: RhythmItem[] = [
-  { span: "lg:col-span-7", aspect: "4/3", offset: "", backdrop: "left" },
+  { span: "lg:col-span-7", aspect: "4/3", offset: "", frame: "lift", backdrop: "left" },
   { span: "lg:col-span-4 lg:col-start-9", aspect: "4/5", offset: "lg:mt-40", frame: "mat" },
-  { span: "lg:col-span-5 lg:col-start-2", aspect: "4/5", offset: "", frame: "lift" },
+  { span: "lg:col-span-5 lg:col-start-2", aspect: "4/5", offset: "", frame: "outline" },
   {
     span: "lg:col-span-6 lg:col-start-7",
     aspect: "5/4",
     offset: "lg:mt-28",
+    frame: "lift",
     backdrop: "right",
   },
 ];

@@ -108,14 +108,24 @@ sizes on both light and dark backgrounds.
 
 ## Image framing
 
-`EditorialImage` (`src/components/ui/editorial-image.tsx`) gives every
-photograph an editorial treatment instead of placing it bare on the page:
+`EditorialImage` (`src/components/ui/editorial-image.tsx`) mounts every
+photograph as an editorial plate rather than placing it bare on the page. The
+treatment is chosen per context:
 
-- `frame`: `hairline` (default inner contour), `mat` (passe-partout, tone via
-  `matTone`), `lift` (soft layered shadow) or `none` (full-bleed).
-- `backdrop`: a tinted plane offset behind the image (`left` / `right`), for
-  asymmetric, collage-like compositions. Hidden below `md`.
-- `focus`: intentional crop via `object-position`.
+| `frame`    | Treatment                                                        | Used for                                         |
+| ---------- | ---------------------------------------------------------------- | ------------------------------------------------ |
+| `lift`     | Crisp edge + warm, layered `shadow-plate`                        | Lead photographs, case-study covers and plates   |
+| `mat`      | Passe-partout on `paper`, fine border, weighted bottom, `shadow-mat` | Lead photographs, alternating with `lift`    |
+| `outline`  | Fine contour + hairline frame offset behind (drawing registration) | Secondary images, related work, thumbnails     |
+| `hairline` | Fine contour only                                                | Fallback for tiny images                         |
+| `none`     | Bare image                                                       | Full-bleed compositions (home hero)              |
+
+- `backdrop` (`left` / `right`) adds a tinted plane offset behind the image.
+  It is shown at every breakpoint and its offset never exceeds the page
+  gutter (16px → 24px → 32px → 48px), so it cannot cause horizontal overflow.
+  Text placed under a backdrop gets extra clearance; captions always paint
+  above planes.
+- `matTone`, `backdropTone` and `focus` (object-position crop) fine-tune it.
 
 Project galleries number every image as a figure (the cover is Fig. 01).
 
