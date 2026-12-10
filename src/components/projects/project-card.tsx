@@ -57,7 +57,13 @@ export function ProjectCard({
           />
         </ViewTransition>
 
-        <div className="mt-5 grid grid-cols-[1fr_auto] gap-x-6 border-t border-line pt-4">
+        {/* Extra clearance when a backdrop plane extends below the image. */}
+        <div
+          className={cn(
+            "relative grid grid-cols-[1fr_auto] gap-x-6 border-t border-line pt-4",
+            backdrop ? "mt-10 md:mt-12 lg:mt-16" : frame === "outline" ? "mt-7" : "mt-5",
+          )}
+        >
           <p className="eyebrow figures col-span-2 flex items-center gap-3 text-muted">
             {typeof index === "number" && (
               <span className="text-bronze">{String(index + 1).padStart(2, "0")}</span>

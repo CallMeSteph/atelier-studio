@@ -38,6 +38,8 @@ export default function NotFound() {
           image={images.studio.spiral}
           aspect="4/5"
           sizes="(min-width: 1024px) 40vw, 100vw"
+          frame="mat"
+          backdrop="right"
         />
       </div>
     </Container>

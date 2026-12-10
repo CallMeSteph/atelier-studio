@@ -100,7 +100,7 @@ export default function ContactPage() {
               aspect="4/3"
               sizes="(min-width: 1024px) 30vw, 100vw"
               className="mt-12 hidden lg:block"
-              backdrop="left"
+              frame="outline"
             />
           </div>
         </aside>

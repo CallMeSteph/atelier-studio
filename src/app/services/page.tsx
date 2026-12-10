@@ -78,11 +78,11 @@ export default function ServicesPage() {
                 >
                   <EditorialImage
                     image={service.image}
-                    aspectClassName={index % 3 === 1 ? "aspect-[4/3] lg:aspect-[4/5]" : "aspect-[4/3]"}
+                    aspectClassName={index % 2 === 1 ? "aspect-[4/3] lg:aspect-[4/5]" : "aspect-[4/3]"}
                     sizes="(min-width: 1024px) 48vw, 100vw"
                     priority={index === 0}
-                    frame={index % 3 === 1 ? "mat" : "hairline"}
-                    backdrop={index % 3 === 1 ? undefined : reversed ? "right" : "left"}
+                    frame={index % 2 === 1 ? "mat" : "lift"}
+                    backdrop={index % 2 === 1 ? undefined : "left"}
                   />
                 </Reveal>
 

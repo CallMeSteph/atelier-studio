@@ -303,6 +303,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
               aspect="4/3"
               sizes="(min-width: 640px) 224px, 100vw"
               className="hidden sm:block"
+              frame="outline"
               zoomOnHover
             />
           </Link>
@@ -359,7 +360,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
                 <ProjectCard
                   project={item}
                   aspect="4/5"
-                  frame={index === 1 ? "lift" : "hairline"}
+                  frame={index === 1 ? "mat" : "outline"}
                   sizes="(min-width: 768px) 33vw, 100vw"
                 />
               </Reveal>

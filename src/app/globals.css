@@ -19,6 +19,8 @@
   /* Lighter bronze for indices and accents on ink (dark) sections. */
   --color-bronze-light: #c29d72;
   --color-clay: #a0684a;
+  /* Lightest tint of canvas: the "paper" of a mounted print (mat frames). */
+  --color-paper: #faf8f3;
   --color-error: #9b3b2a;
 
   --font-sans: var(--font-sans-family), ui-sans-serif, system-ui, sans-serif;
@@ -83,11 +85,23 @@
   line-height: 1.08;
 }
 
-/* Soft, layered shadow for photographs lifted off the page. */
+/*
+ * Photograph depth. Warm ink-toned (never pure black), layered so the edge
+ * reads crisply while the falloff stays soft.
+ */
 @utility shadow-plate {
   box-shadow:
-    0 1px 2px rgb(28 27 25 / 0.06),
-    0 24px 48px -28px rgb(28 27 25 / 0.45);
+    0 1px 2px rgb(28 27 25 / 0.08),
+    0 10px 22px -10px rgb(28 27 25 / 0.2),
+    0 38px 64px -30px rgb(28 27 25 / 0.38);
+}
+
+/* A mounted print lying on the page: shallower than a lifted plate. */
+@utility shadow-mat {
+  box-shadow:
+    0 1px 1px rgb(28 27 25 / 0.06),
+    0 6px 14px -6px rgb(28 27 25 / 0.14),
+    0 26px 44px -26px rgb(28 27 25 / 0.3);
 }
 
 /* Tabular figures for indices, years and counters. */
@@ -106,6 +120,11 @@
     @apply bg-canvas font-sans text-ink;
     font-feature-settings: "ss01", "cv11";
     text-rendering: optimizeLegibility;
+  }
+
+  /* Captions always paint above decorative backdrop planes. */
+  figcaption {
+    position: relative;
   }
 
   ::selection {

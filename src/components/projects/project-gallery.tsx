@@ -61,7 +61,7 @@ export function ProjectGallery({ rows }: { rows: GalleryRow[] }) {
                 {/* Tinted panel that both images are mounted against. */}
                 <span
                   aria-hidden
-                  className="absolute inset-y-0 right-[8%] left-[18%] -z-10 hidden bg-surface md:block"
+                  className="absolute top-[38%] -bottom-6 -left-3 right-[30%] -z-10 bg-surface sm:-left-5 md:inset-y-0 md:right-[8%] md:left-[18%]"
                 />
                 <Reveal as="figure" className="md:col-span-6 md:col-start-1">
                   <EditorialImage
@@ -95,12 +95,13 @@ export function ProjectGallery({ rows }: { rows: GalleryRow[] }) {
               <Reveal
                 as="figure"
                 key={index}
-                className="grid gap-6 md:grid-cols-12 md:items-end md:gap-8"
+                className="grid gap-10 md:grid-cols-12 md:items-end md:gap-8"
               >
                 <EditorialImage
                   image={row.image}
                   aspect={portrait ? "4/5" : "3/2"}
                   sizes={portrait ? "(min-width: 768px) 42vw, 100vw" : "(min-width: 768px) 66vw, 100vw"}
+                  frame="lift"
                   backdrop={left ? "left" : "right"}
                   className={cn(
                     portrait ? "md:col-span-5" : "md:col-span-8",
